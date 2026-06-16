@@ -1,7 +1,12 @@
 const API_URL = `${import.meta.env.VITE_API_URL}/tasks`;
 
-export const getTasks = async () => {
-  const response = await fetch(API_URL);
+export const getTasks = async ({ sortBy, order } = {}) => {
+  const params = new URLSearchParams();
+  if (sortBy) params.set('sortBy', sortBy);
+  if (order) params.set('order', order);
+
+  const query = params.toString();
+  const response = await fetch(query ? `${API_URL}?${query}` : API_URL);
 
   if (!response.ok) {
     throw new Error('Failed to fetch tasks');

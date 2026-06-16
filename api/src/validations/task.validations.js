@@ -16,6 +16,11 @@ export const updateTaskSchema = z.object({
   status: statusTaskEnum.optional(),
 });
 
+export const getTasksQuerySchema = z.object({
+  sortBy: z.enum(['createdAt', 'title']).optional(),
+  order: z.enum(['asc', 'desc']).optional(),
+});
+
 export const getTaskSchema = z.object({
   id: z.string().min(1),
 });

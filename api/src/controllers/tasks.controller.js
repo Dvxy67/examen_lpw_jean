@@ -24,7 +24,11 @@ export const getTaskById = async (req, res, next) => {
 
 export const getTasks = async (req, res, next) => {
   try {
-    const tasks = await prisma.task.findMany();
+    const { sortBy = 'createdAt', order = 'desc' } = req.query;
+
+    const tasks = await prisma.task.findMany({
+      orderBy: { [sortBy]: order },
+    });
 
     res
       .status(200)

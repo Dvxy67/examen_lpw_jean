@@ -14,12 +14,14 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
-  
+  const [sortBy, setSortBy] = useState('createdAt');
+  const [order, setOrder] = useState('desc');
+
   useEffect(() => {
     async function loadTasks() {
       try {
         setLoading(true);
-        const tasks = await getTasks();
+        const tasks = await getTasks({ sortBy, order });
         setTasks(tasks);
       } catch (error) {
         setError(error.message);
@@ -28,7 +30,7 @@ function App() {
       }
     }
     loadTasks();
-  }, []);
+  }, [sortBy, order]);
 
   if (loading) {
     return <div>Loading...</div>;
@@ -59,7 +61,25 @@ function App() {
   return (
     <>
       <h1 className={styles.title}>My awesome todo list</h1>
-      
+
+      <div className={styles.sortControls}>
+        <label>
+          Trier par
+          <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            <option value="createdAt">Date de création</option>
+            <option value="title">Titre</option>
+          </select>
+        </label>
+
+        <label>
+          Ordre
+          <select value={order} onChange={(e) => setOrder(e.target.value)}>
+            <option value="desc">Décroissant</option>
+            <option value="asc">Croissant</option>
+          </select>
+        </label>
+      </div>
+
       <TaskForm key={task?.id} task={task} setTasks={setTasks} />
 
       <TaskList>
